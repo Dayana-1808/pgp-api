@@ -1,0 +1,5 @@
+%dw 2.0
+
+type auto_d4204e9a_7e4a_4253_892f_601f50311b6f_Input_Attributes = {|  |} {"typeAlias": "FileAttributes",
+"typeId": "org.mule.extension.file.common.api.FileAttributes"}
+

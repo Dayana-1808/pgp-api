@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="munit-test.xml" />
+	<munit:test name="munit-test-privateFlowTest" doc:id="43dc2c60-5b02-4a82-9912-79ec595555bd" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="4aad478b-048c-4fc2-b8aa-c1fba4a2df1d" processor="flow">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="91208b09-e78c-4a15-8c58-8151fa056bc7" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to privateFlow" doc:id="e8e8e53f-d6ed-4127-9279-f20ba43b5900" name="privateFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="73d3e5d9-a70a-4356-a00e-1eaafedc0ae5" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="munit-test-pgp-apiFlowTest" doc:id="f91dbe3e-8c3a-4cf2-b717-262b8849c974" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9035ca14-3319-488c-8a70-d661e45af4d5" processor="http:listener">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="f290c2aa-7416-4784-ae83-751ab317eba8" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to pgp-apiFlow" doc:id="d3c17816-f79d-443f-be6a-011211390974" name="pgp-apiFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="3fa61a92-ed87-4dfb-b66d-7d968dd82720" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="munit-test-pgp-apiSub_FlowTest" doc:id="39eecc47-dff8-42f9-a694-5805d181834d" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="4d4a0a3b-43a4-407b-9437-2b5f1eb27caa" processor="file:read">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="c28a0424-4e9a-4c2c-a13b-29155e084e28" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to pgp-apiSub_Flow" doc:id="0a6081ef-7838-4ac7-af9e-7bf08f247f09" name="pgp-apiSub_Flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="7073f9d1-d8d6-466c-84f9-84bf42b11c81" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="munit-test-pgp-apiSub_Flow1Test" doc:id="7b2b987e-dc72-4180-9d48-b0c1969d1212" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9d1d1f85-a77b-4072-983e-c989aef695de" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="a1bda64d-1f17-4f80-bc6a-d2234fb6f311" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to pgp-apiSub_Flow1" doc:id="9572a10e-2a9c-419b-83c3-4e49b38dcf52" name="pgp-apiSub_Flow1"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="dc3f2a61-a047-4160-96a4-9e075a03ed2d" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns:crypto="http://www.mulesoft.org/schema/mule/crypto"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/crypto http://www.mulesoft.org/schema/mule/crypto/current/mule-crypto.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="e37bdb6f-0106-4c63-8a06-80b4d1f3e4ef" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="pgp-apiFlow" doc:id="de339215-9ce3-4896-a7a5-7c25ad2c400f" >
+		<http:listener doc:name="Listener" doc:id="f290c2aa-7416-4784-ae83-751ab317eba8" config-ref="HTTP_Listener_config" path="/pgp"/>
+		<flow-ref doc:name="Flow Reference" doc:id="f89df42c-738a-4736-b4ea-e4a8aeb827aa" name="pgp-apiSub_Flow" />
+	</flow>
+	<sub-flow name="pgp-apiSub_Flow" doc:id="d4204e9a-7e4a-4253-892f-601f50311b6f">
+		<file:read doc:name="Read" doc:id="c28a0424-4e9a-4c2c-a13b-29155e084e28" path="C:/Users/Dayana Bindu/OneDrive/Desktop/mule/input/xy.csv" />
+		<ee:transform doc:name="Transform Message" doc:id="2a7ddc40-888b-48b2-b630-4cdbe80b17fb">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="1bc15436-1514-4864-bf09-e3b82fe521ae" name="pgp-apiSub_Flow1"/>
+	</sub-flow>
+	<sub-flow name="pgp-apiSub_Flow1" doc:id="ed76f141-abee-45a7-b699-255dcd23b5cc" >
+		<logger level="INFO" doc:name="Logger" doc:id="849af762-6cdc-458a-a52c-5a44ac0f5678" message="#[payload]" />
+		<flow-ref doc:name="Flow Reference" doc:id="a1bda64d-1f17-4f80-bc6a-d2234fb6f311" name="privateFlow"/>
+	</sub-flow>
+</mule>
